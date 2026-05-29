@@ -29,4 +29,10 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    protected $casts = [
+        'role' => UserRole::class,
+    ];
+
+    // todo: if the above casts works
 }
