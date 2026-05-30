@@ -2,65 +2,34 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Storegame_voteRequest;
-use App\Http\Requests\Updategame_voteRequest;
-use App\Models\game_vote;
+use App\Http\Requests\StoreVoteRequest;
+use App\Models\Game;
+use App\Models\GameVote;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class GameVoteController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function store(StoreVoteRequest $request, Game $game): JsonResponse
     {
-        //
+        $vote = GameVote::query()->updateOrCreate(
+            [
+                'user_id' => $request->user()->id,
+                'game_id' => $game->id,
+            ],
+            ['vote' => $request->validated('vote')],
+        );
+
+        return response()->json($vote, 201);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function destroy(Request $request, Game $game): JsonResponse
     {
-        //
-    }
+        GameVote::query()
+            ->where('user_id', $request->user()->id)
+            ->where('game_id', $game->id)
+            ->delete();
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Storegame_voteRequest $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(game_vote $game_vote)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(game_vote $game_vote)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Updategame_voteRequest $request, game_vote $game_vote)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(game_vote $game_vote)
-    {
-        //
+        return response()->json(null, 204);
     }
 }

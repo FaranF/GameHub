@@ -2,65 +2,93 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Storegame_listRequest;
-use App\Http\Requests\Updategame_listRequest;
-use App\Models\game_list;
+use App\Http\Requests\StoreGameListGameRequest;
+use App\Http\Requests\StoreGameListRequest;
+use App\Http\Requests\UpdateGameListRequest;
+use App\ListType;
+use App\Models\GameList;
+use App\Models\GameListItem;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class GameListController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request): JsonResponse
     {
-        //
+        $lists = GameList::query()
+            ->where('user_id', $request->user()->id)
+            ->with('items.game')
+            ->latest()
+            ->paginate();
+
+        return response()->json($lists);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function store(StoreGameListRequest $request): JsonResponse
     {
-        //
+        $list = GameList::query()->create([
+            'user_id' => $request->user()->id,
+            'title' => $request->validated('title'),
+            'type' => $request->enum('type', ListType::class) ?? ListType::Custom,
+            'is_public' => $request->validated('is_public', true),
+        ]);
+
+        return response()->json($list, 201);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Storegame_listRequest $request)
+    public function show(Request $request, GameList $list): JsonResponse
     {
-        //
+        $this->authorizeListOwner($request, $list);
+
+        return response()->json($list->load('items.game'));
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(game_list $game_list)
+    public function update(UpdateGameListRequest $request, GameList $list): JsonResponse
     {
-        //
+        $this->authorizeListOwner($request, $list);
+
+        $list->update($request->validated());
+
+        return response()->json($list->fresh()->load('items.game'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(game_list $game_list)
+    public function destroy(Request $request, GameList $list): JsonResponse
     {
-        //
+        $this->authorizeListOwner($request, $list);
+
+        $list->delete();
+
+        return response()->json(null, 204);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Updategame_listRequest $request, game_list $game_list)
+    public function addGame(StoreGameListGameRequest $request, GameList $list): JsonResponse
     {
-        //
+        $this->authorizeListOwner($request, $list);
+
+        $item = GameListItem::query()->firstOrCreate([
+            'list_id' => $list->id,
+            'game_id' => $request->validated('game_id'),
+        ]);
+
+        return response()->json($item->load('game'), 201);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(game_list $game_list)
+    public function removeGame(StoreGameListGameRequest $request, GameList $list): JsonResponse
     {
-        //
+        $this->authorizeListOwner($request, $list);
+
+        GameListItem::query()
+            ->where('list_id', $list->id)
+            ->where('game_id', $request->validated('game_id'))
+            ->delete();
+
+        return response()->json(null, 204);
+    }
+
+    private function authorizeListOwner(Request $request, GameList $list): void
+    {
+        if ($request->user()?->id !== $list->user_id) {
+            abort(403);
+        }
     }
 }

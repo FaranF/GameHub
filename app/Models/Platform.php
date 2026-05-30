@@ -10,4 +10,8 @@ class Platform extends Model
 {
     /** @use HasFactory<PlatformFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'name',
+    ];
 }

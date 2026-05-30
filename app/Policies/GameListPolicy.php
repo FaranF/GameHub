@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-use App\Models\game_list;
+use App\Models\GameList;
 use App\Models\User;
 
 class GameListPolicy
@@ -18,7 +18,7 @@ class GameListPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, game_list $gameList): bool
+    public function view(User $user, GameList $gameList): bool
     {
         return false;
     }
@@ -34,7 +34,7 @@ class GameListPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, game_list $gameList): bool
+    public function update(User $user, GameList $gameList): bool
     {
         return false;
     }
@@ -42,7 +42,7 @@ class GameListPolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, game_list $gameList): bool
+    public function delete(User $user, GameList $gameList): bool
     {
         return false;
     }
@@ -50,7 +50,7 @@ class GameListPolicy
     /**
      * Determine whether the user can restore the model.
      */
-    public function restore(User $user, game_list $gameList): bool
+    public function restore(User $user, GameList $gameList): bool
     {
         return false;
     }
@@ -58,7 +58,7 @@ class GameListPolicy
     /**
      * Determine whether the user can permanently delete the model.
      */
-    public function forceDelete(User $user, game_list $gameList): bool
+    public function forceDelete(User $user, GameList $gameList): bool
     {
         return false;
     }

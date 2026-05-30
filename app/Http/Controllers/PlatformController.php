@@ -2,65 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StorePlatformRequest;
-use App\Http\Requests\UpdatePlatformRequest;
 use App\Models\Platform;
+use Illuminate\Http\JsonResponse;
 
 class PlatformController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): JsonResponse
     {
-        //
+        return response()->json(Platform::query()->latest()->paginate());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function show(Platform $platform): JsonResponse
     {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StorePlatformRequest $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Platform $platform)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Platform $platform)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdatePlatformRequest $request, Platform $platform)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Platform $platform)
-    {
-        //
+        return response()->json($platform);
     }
 }

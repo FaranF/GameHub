@@ -2,23 +2,26 @@
 
 namespace Database\Factories;
 
-use App\Models\user_favorite_genre;
+use App\Models\Genre;
+use App\Models\User;
+use App\Models\UserFavoriteGenre;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<user_favorite_genre>
+ * @extends Factory<UserFavoriteGenre>
  */
 class UserFavoriteGenreFactory extends Factory
 {
+    protected $model = UserFavoriteGenre::class;
+
     /**
-     * Define the model's default state.
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
     {
         return [
-            //
+            'user_id' => User::factory(),
+            'genre_id' => Genre::factory(),
         ];
     }
 }

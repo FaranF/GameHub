@@ -2,23 +2,26 @@
 
 namespace Database\Factories;
 
-use App\Models\game_genre;
+use App\Models\Game;
+use App\Models\GameGenre;
+use App\Models\Genre;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<game_genre>
+ * @extends Factory<GameGenre>
  */
 class GameGenreFactory extends Factory
 {
+    protected $model = GameGenre::class;
+
     /**
-     * Define the model's default state.
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
     {
         return [
-            //
+            'game_id' => Game::factory(),
+            'genre_id' => Genre::factory(),
         ];
     }
 }

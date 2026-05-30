@@ -2,23 +2,26 @@
 
 namespace Database\Factories;
 
-use App\Models\user_favorite_publisher;
+use App\Models\Publisher;
+use App\Models\User;
+use App\Models\UserFavoritePublisher;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<user_favorite_publisher>
+ * @extends Factory<UserFavoritePublisher>
  */
 class UserFavoritePublisherFactory extends Factory
 {
+    protected $model = UserFavoritePublisher::class;
+
     /**
-     * Define the model's default state.
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
     {
         return [
-            //
+            'user_id' => User::factory(),
+            'publisher_id' => Publisher::factory(),
         ];
     }
 }

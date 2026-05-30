@@ -3,7 +3,7 @@
 namespace App\Policies;
 
 use App\Models\User;
-use App\Models\user_favorite_publisher;
+use App\Models\UserFavoritePublisher;
 
 class UserFavoritePublisherPolicy
 {
@@ -18,7 +18,7 @@ class UserFavoritePublisherPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, user_favorite_publisher $userFavoritePublisher): bool
+    public function view(User $user, UserFavoritePublisher $userFavoritePublisher): bool
     {
         return false;
     }
@@ -34,7 +34,7 @@ class UserFavoritePublisherPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, user_favorite_publisher $userFavoritePublisher): bool
+    public function update(User $user, UserFavoritePublisher $userFavoritePublisher): bool
     {
         return false;
     }
@@ -42,7 +42,7 @@ class UserFavoritePublisherPolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, user_favorite_publisher $userFavoritePublisher): bool
+    public function delete(User $user, UserFavoritePublisher $userFavoritePublisher): bool
     {
         return false;
     }
@@ -50,7 +50,7 @@ class UserFavoritePublisherPolicy
     /**
      * Determine whether the user can restore the model.
      */
-    public function restore(User $user, user_favorite_publisher $userFavoritePublisher): bool
+    public function restore(User $user, UserFavoritePublisher $userFavoritePublisher): bool
     {
         return false;
     }
@@ -58,7 +58,7 @@ class UserFavoritePublisherPolicy
     /**
      * Determine whether the user can permanently delete the model.
      */
-    public function forceDelete(User $user, user_favorite_publisher $userFavoritePublisher): bool
+    public function forceDelete(User $user, UserFavoritePublisher $userFavoritePublisher): bool
     {
         return false;
     }

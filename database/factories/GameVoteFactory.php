@@ -2,23 +2,27 @@
 
 namespace Database\Factories;
 
-use App\Models\game_vote;
+use App\Models\Game;
+use App\Models\GameVote;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<game_vote>
+ * @extends Factory<GameVote>
  */
 class GameVoteFactory extends Factory
 {
+    protected $model = GameVote::class;
+
     /**
-     * Define the model's default state.
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
     {
         return [
-            //
+            'user_id' => User::factory(),
+            'game_id' => Game::factory(),
+            'vote' => fake()->randomElement([1, -1]),
         ];
     }
 }

@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-use App\Models\game_genre;
+use App\Models\GameGenre;
 use App\Models\User;
 
 class GameGenrePolicy
@@ -18,7 +18,7 @@ class GameGenrePolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, game_genre $gameGenre): bool
+    public function view(User $user, GameGenre $gameGenre): bool
     {
         return false;
     }
@@ -34,7 +34,7 @@ class GameGenrePolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, game_genre $gameGenre): bool
+    public function update(User $user, GameGenre $gameGenre): bool
     {
         return false;
     }
@@ -42,7 +42,7 @@ class GameGenrePolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, game_genre $gameGenre): bool
+    public function delete(User $user, GameGenre $gameGenre): bool
     {
         return false;
     }
@@ -50,7 +50,7 @@ class GameGenrePolicy
     /**
      * Determine whether the user can restore the model.
      */
-    public function restore(User $user, game_genre $gameGenre): bool
+    public function restore(User $user, GameGenre $gameGenre): bool
     {
         return false;
     }
@@ -58,7 +58,7 @@ class GameGenrePolicy
     /**
      * Determine whether the user can permanently delete the model.
      */
-    public function forceDelete(User $user, game_genre $gameGenre): bool
+    public function forceDelete(User $user, GameGenre $gameGenre): bool
     {
         return false;
     }

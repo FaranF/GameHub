@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-use App\Models\review_vote;
+use App\Models\ReviewVote;
 use App\Models\User;
 
 class ReviewVotePolicy
@@ -18,7 +18,7 @@ class ReviewVotePolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, review_vote $reviewVote): bool
+    public function view(User $user, ReviewVote $reviewVote): bool
     {
         return false;
     }
@@ -34,7 +34,7 @@ class ReviewVotePolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, review_vote $reviewVote): bool
+    public function update(User $user, ReviewVote $reviewVote): bool
     {
         return false;
     }
@@ -42,7 +42,7 @@ class ReviewVotePolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, review_vote $reviewVote): bool
+    public function delete(User $user, ReviewVote $reviewVote): bool
     {
         return false;
     }
@@ -50,7 +50,7 @@ class ReviewVotePolicy
     /**
      * Determine whether the user can restore the model.
      */
-    public function restore(User $user, review_vote $reviewVote): bool
+    public function restore(User $user, ReviewVote $reviewVote): bool
     {
         return false;
     }
@@ -58,7 +58,7 @@ class ReviewVotePolicy
     /**
      * Determine whether the user can permanently delete the model.
      */
-    public function forceDelete(User $user, review_vote $reviewVote): bool
+    public function forceDelete(User $user, ReviewVote $reviewVote): bool
     {
         return false;
     }

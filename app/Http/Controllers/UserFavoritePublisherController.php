@@ -2,65 +2,42 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Storeuser_favorite_publisherRequest;
-use App\Http\Requests\Updateuser_favorite_publisherRequest;
-use App\Models\user_favorite_publisher;
+use App\Http\Requests\StoreFavoritePublisherRequest;
+use App\Models\Publisher;
+use App\Models\UserFavoritePublisher;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class UserFavoritePublisherController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request): JsonResponse
     {
-        //
+        $favorites = UserFavoritePublisher::query()
+            ->where('user_id', $request->user()->id)
+            ->with('publisher')
+            ->latest()
+            ->paginate();
+
+        return response()->json($favorites);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function store(StoreFavoritePublisherRequest $request): JsonResponse
     {
-        //
+        $favorite = UserFavoritePublisher::query()->firstOrCreate([
+            'user_id' => $request->user()->id,
+            'publisher_id' => $request->validated('publisher_id'),
+        ]);
+
+        return response()->json($favorite->load('publisher'), 201);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Storeuser_favorite_publisherRequest $request)
+    public function destroy(Request $request, Publisher $publisher): JsonResponse
     {
-        //
-    }
+        UserFavoritePublisher::query()
+            ->where('user_id', $request->user()->id)
+            ->where('publisher_id', $publisher->id)
+            ->delete();
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(user_favorite_publisher $user_favorite_publisher)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(user_favorite_publisher $user_favorite_publisher)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Updateuser_favorite_publisherRequest $request, user_favorite_publisher $user_favorite_publisher)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(user_favorite_publisher $user_favorite_publisher)
-    {
-        //
+        return response()->json(null, 204);
     }
 }

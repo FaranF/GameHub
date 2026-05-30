@@ -3,7 +3,7 @@
 namespace App\Policies;
 
 use App\Models\User;
-use App\Models\user_presence;
+use App\Models\UserPresence;
 
 class UserPresencePolicy
 {
@@ -18,7 +18,7 @@ class UserPresencePolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, user_presence $userPresence): bool
+    public function view(User $user, UserPresence $userPresence): bool
     {
         return false;
     }
@@ -34,7 +34,7 @@ class UserPresencePolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, user_presence $userPresence): bool
+    public function update(User $user, UserPresence $userPresence): bool
     {
         return false;
     }
@@ -42,7 +42,7 @@ class UserPresencePolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, user_presence $userPresence): bool
+    public function delete(User $user, UserPresence $userPresence): bool
     {
         return false;
     }
@@ -50,7 +50,7 @@ class UserPresencePolicy
     /**
      * Determine whether the user can restore the model.
      */
-    public function restore(User $user, user_presence $userPresence): bool
+    public function restore(User $user, UserPresence $userPresence): bool
     {
         return false;
     }
@@ -58,7 +58,7 @@ class UserPresencePolicy
     /**
      * Determine whether the user can permanently delete the model.
      */
-    public function forceDelete(User $user, user_presence $userPresence): bool
+    public function forceDelete(User $user, UserPresence $userPresence): bool
     {
         return false;
     }

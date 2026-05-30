@@ -4,16 +4,16 @@ namespace App;
 
 enum ListType: string
 {
-    case FAVORITES = 'favorties';
-    case CUSTOM = 'custom';
-    case WISHLIST = 'wishlist';
+    case Favorites = 'favorites';
+    case Custom = 'custom';
+    case Wishlist = 'wishlist';
 
     public function label(): string
     {
         return match ($this) {
-            self::FAVORITES => 'favorties',
-            self::CUSTOM => 'custom',
-            self::WISHLIST => 'wishlist',
+            self::Favorites => 'favorites',
+            self::Custom => 'custom',
+            self::Wishlist => 'wishlist',
         };
     }
 }

@@ -10,4 +10,14 @@ class Genre extends Model
 {
     /** @use HasFactory<GenreFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'slug',
+    ];
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
 }

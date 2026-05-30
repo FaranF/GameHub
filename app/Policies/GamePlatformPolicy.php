@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-use App\Models\game_platform;
+use App\Models\GamePlatform;
 use App\Models\User;
 
 class GamePlatformPolicy
@@ -18,7 +18,7 @@ class GamePlatformPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, game_platform $gamePlatform): bool
+    public function view(User $user, GamePlatform $gamePlatform): bool
     {
         return false;
     }
@@ -34,7 +34,7 @@ class GamePlatformPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, game_platform $gamePlatform): bool
+    public function update(User $user, GamePlatform $gamePlatform): bool
     {
         return false;
     }
@@ -42,7 +42,7 @@ class GamePlatformPolicy
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, game_platform $gamePlatform): bool
+    public function delete(User $user, GamePlatform $gamePlatform): bool
     {
         return false;
     }
@@ -50,7 +50,7 @@ class GamePlatformPolicy
     /**
      * Determine whether the user can restore the model.
      */
-    public function restore(User $user, game_platform $gamePlatform): bool
+    public function restore(User $user, GamePlatform $gamePlatform): bool
     {
         return false;
     }
@@ -58,7 +58,7 @@ class GamePlatformPolicy
     /**
      * Determine whether the user can permanently delete the model.
      */
-    public function forceDelete(User $user, game_platform $gamePlatform): bool
+    public function forceDelete(User $user, GamePlatform $gamePlatform): bool
     {
         return false;
     }
